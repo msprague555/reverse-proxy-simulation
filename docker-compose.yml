@@ -1,0 +1,70 @@
+services:
+
+  # ── V1 Backend Instances ──────────────────────────────────────────────────
+
+  v1-instance-1:
+    build:
+      context: ./backend
+    container_name: v1-instance-1
+    environment:
+      SERVER_PORT: 8081
+      INSTANCE_ID: v1-instance-1
+    ports:
+      - "8081:8081"
+
+  v1-instance-2:
+    build:
+      context: ./backend
+    container_name: v1-instance-2
+    environment:
+      SERVER_PORT: 8082
+      INSTANCE_ID: v1-instance-2
+    ports:
+      - "8082:8082"
+
+  v1-instance-3:
+    build:
+      context: ./backend
+    container_name: v1-instance-3
+    environment:
+      SERVER_PORT: 8083
+      INSTANCE_ID: v1-instance-3
+    ports:
+      - "8083:8083"
+
+  # ── V2 Backend Instances ──────────────────────────────────────────────────
+
+  v2-instance-1:
+    build:
+      context: ./backend
+    container_name: v2-instance-1
+    environment:
+      SERVER_PORT: 8084
+      INSTANCE_ID: v2-instance-1
+    ports:
+      - "8084:8084"
+
+  v2-instance-2:
+    build:
+      context: ./backend
+    container_name: v2-instance-2
+    environment:
+      SERVER_PORT: 8085
+      INSTANCE_ID: v2-instance-2
+    ports:
+      - "8085:8085"
+
+  # ── Gateway ───────────────────────────────────────────────────────────────
+
+  gateway:
+    build:
+      context: ./gateway
+    container_name: gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - v1-instance-1
+      - v1-instance-2
+      - v1-instance-3
+      - v2-instance-1
+      - v2-instance-2
