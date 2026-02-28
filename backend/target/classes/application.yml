@@ -1,0 +1,27 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+backend:
+  instance-id: ${INSTANCE_ID:instance-1}
+
+spring:
+  application:
+    name: backend-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+  health:
+    livenessState:
+      enabled: true
+    readinessState:
+      enabled: true
+
+logging:
+  level:
+    com.matthewsprague.backend: INFO
