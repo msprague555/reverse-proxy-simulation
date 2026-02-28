@@ -1,0 +1,11 @@
+com\matthewsprague\gateway\loadbalancer\BackendRegistry.class
+com\matthewsprague\gateway\GatewayApplication.class
+com\matthewsprague\gateway\filter\CircuitBreakerFilter.class
+com\matthewsprague\gateway\loadbalancer\BackendInstance.class
+com\matthewsprague\gateway\filter\ProxyRoutingFilter.class
+com\matthewsprague\gateway\config\GatewayConfig.class
+com\matthewsprague\gateway\loadbalancer\BackendRegistry$Strategy.class
+com\matthewsprague\gateway\health\HealthCheckService.class
+com\matthewsprague\gateway\simulation\LoadSimulationService.class
+com\matthewsprague\gateway\filter\RequestLoggingFilter.class
+com\matthewsprague\gateway\config\AdminController.class

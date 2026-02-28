@@ -1,0 +1,52 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      default-filters:
+        - AddResponseHeader=X-Gateway, reverse-proxy-demo
+        - AddResponseHeader=X-Powered-By, Spring-Cloud-Gateway
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,gateway
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      enabled: true
+
+gateway:
+  health-check:
+    interval-ms: 5000
+  simulation:
+    interval-ms: 2000
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      v1-backend:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 15s
+        permittedNumberOfCallsInHalfOpenState: 3
+      v2-backend:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 15s
+
+logging:
+  level:
+    com.matthewsprague.gateway: INFO
+    org.springframework.cloud.gateway: INFO
